@@ -1,0 +1,17 @@
+PhAIL dual policy
+Copyright 2026 team IComeForFood
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Used at run time or for training, not copied into this repository:
+- positronic (Positronic Robotics), Apache-2.0: policy server, codecs, openpi integration. data/make_env.py edits a
+  local copy of its RoboLab environment.
+- openpi (Physical Intelligence), Apache-2.0; the pi0.5 weights also fall under the Gemma terms of use.
+- MolmoBot and MolmoBot-Img-DROID (Allen Institute for AI), Apache-2.0.
+- MolmoBot-Data (Allen Institute for AI), ODC-BY 1.0: simulated demonstrations, used to train both models.
+- DROID dataset, CC BY 4.0: real robot demonstrations, used to train pi0.5.
+- RoboLab (NVIDIA), Apache-2.0 code. Its THIRD_PARTY_NOTICES lists robots, scenes and several object sets as
+  CC BY-NC-SA 4.0. Our self-play episodes were rendered with them. Check those terms before commercial use of the
+  fine-tuned pi0.5 weights.
+
+serving/molmobot_server.py writes numpy arrays in the msgpack layout of openpi_client (Apache-2.0).

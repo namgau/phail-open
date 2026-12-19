@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Models, One Server: IComeForFood at PhAIL 2026</title>
+<meta name="description" content="A one-person student team, one borrowed RTX 4090, two open robot policies behind a router: how we reached the real-robot finale of the Nebius × Positronic Physical AI Competition, and what the finale says about simulation scores.">
+<meta property="og:title" content="Two Models, One Server: IComeForFood at PhAIL 2026">
+<meta property="og:image" content="https://namgau.github.io/phail-open/media/poster.jpg">
+<style>
+:root{color-scheme:light;--bg:#faf8f3;--card:#ffffff;--soft:#f1eee6;--line:#e3dfd4;--ink:#1d1d1f;--ink2:#5f5d58;--ink3:#8a877f;
+--mb:#f47230;--pi:#257de0;--rt:#00a383;--ok:#008a17;--bad:#d93b3c;--warn:#c98a00;--mbs:#fde8dc;--pis:#dce9fb;--rts:#d7f3ec;--bads:#fbe1e1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+a{color:var(--pi)}code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+pre{background:#1f2328;color:#e6edf3;padding:16px 18px;border-radius:10px;overflow:auto;font-size:14px}pre code{background:none;color:inherit;padding:0}
+.hero{position:relative;height:min(78vh,720px);min-height:460px;overflow:hidden;background:#111}
+.hero .grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.hero video{width:100%;height:100%;object-fit:cover;display:block}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.55) 0%,rgba(10,10,12,.25) 40%,rgba(10,10,12,.78) 100%)}
+.hero .txt{position:absolute;left:0;right:0;bottom:56px;text-align:center;color:#fff;padding:0 20px}
+.hero .kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(36px,6vw,68px);line-height:1.05;margin:10px 0 12px;text-shadow:0 2px 24px rgba(0,0,0,.4)}
+.hero p{font-size:clamp(16px,2vw,21px);max-width:760px;margin:0 auto;opacity:.92}
+.hero .tag{position:absolute;padding:3px 10px;border-radius:999px;font-size:12px;color:#fff;background:rgba(0,0,0,.45)}
+.hero .tag i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:190px minmax(0,720px) 1fr;gap:40px}
+nav.toc{position:sticky;top:24px;align-self:start;font-size:14px;padding-top:40px}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:3px 0 3px 12px;border-left:2px solid var(--line)}
+nav.toc a.on{color:var(--ink);border-left-color:var(--ink);font-weight:600}
+main{padding-bottom:80px;min-width:0}
+.side{float:right;clear:right;width:240px;margin:4px -280px 16px 0;font-size:13.5px;line-height:1.5;color:var(--ink2);border-top:2px solid var(--line);padding-top:8px}
+.side b{color:var(--ink);display:block;margin-bottom:2px}
+@media (max-width:1180px){.wrap{grid-template-columns:minmax(0,1fr);max-width:780px}nav.toc{display:none}.side{float:none;width:auto;margin:16px 0;background:var(--soft);border:0;border-radius:8px;padding:10px 14px}}
+header.meta{padding:40px 0 8px}
+header.meta h1{font-size:40px;line-height:1.12;margin:0 0 10px}
+.authors{color:var(--ink2);margin:0 0 4px}.venue{font-size:14px;color:var(--ink3)}
+.btns{margin:18px 0 8px;display:flex;flex-wrap:wrap;gap:8px}
+.btns a{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px}
+.btns a.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btns svg{width:16px;height:16px;fill:currentColor}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;border-top:4px solid var(--c)}
+.tile .n{font-size:30px;font-weight:650;line-height:1.05}.tile .k{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.35}
+@media (max-width:640px){.tiles{grid-template-columns:1fr 1fr}header.meta h1{font-size:31px}}
+h2{font-size:31px;margin:64px 0 6px}
+h2 .num{color:var(--ink3);font-size:14px;display:block;font-family:-apple-system,"Segoe UI",sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+h3{font-size:21px;margin:34px 0 6px}
+.lede{font-size:19px;color:var(--ink2)}
+.sixty{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.sixty .c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-left:5px solid var(--c)}
+.sixty .c b{display:block;font-size:16px;margin-bottom:3px}.sixty .c span{font-size:15px;color:var(--ink2)}
+.sixty .c.wide{grid-column:1/-1}
+@media (max-width:640px){.sixty{grid-template-columns:1fr}}
+.rules{counter-reset:r;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.rules .r{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+.rules .r::before{counter-increment:r;content:counter(r);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--c,var(--ink));color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.rules .r b{display:block;margin-bottom:3px}.rules .r span{font-size:14.5px;color:var(--ink2)}
+@media (max-width:640px){.rules{grid-template-columns:1fr}}
+.callout{background:var(--c2,var(--rts));border-radius:12px;padding:14px 18px;margin:18px 0}
+.callout b:first-child{display:block;margin-bottom:2px}
+.ev{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;vertical-align:2px;margin-left:4px;white-space:nowrap;font-family:-apple-system,"Segoe UI",sans-serif}
+.ev.m{background:#dcf2df;color:#0b6b1c}.ev.o{background:#fbefd0;color:#8a5d00}.ev.n{background:#ebe8e1;color:#66635c}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+th{font-weight:600;color:var(--ink2);background:var(--soft);font-size:13.5px}
+figure{margin:26px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
+figure.bare{background:none;border:0;padding:0}
+figcaption{font-size:14px;color:var(--ink2);margin-top:10px;line-height:1.5}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--ink2);font-size:12px}.chart .lab{fill:var(--ink);font-size:12.5px}.chart .big{font-size:13px;font-weight:600;fill:var(--ink)}
+.gl line{stroke:var(--line)}
+.legend{font-size:13px;color:var(--ink2);display:flex;gap:16px;flex-wrap:wrap;margin:0 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i.sq{border-radius:2px}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.12);display:none;z-index:20;max-width:300px}
+button.tbl{font:13px inherit;background:none;border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:3px 12px;cursor:pointer;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media (max-width:700px){.two{grid-template-columns:1fr}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.tabs button,.clips button{font:14px inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;text-align:left}
+.tabs button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gallery{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}@media (max-width:700px){.gallery{grid-template-columns:1fr}}
+.gallery video{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9;display:block}
+.clips{display:grid;gap:6px}.clips button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:0 7px;border-radius:999px;margin-left:6px}
+.badge.ok{background:#dcf2df;color:#0b6b1c}.badge.no{background:var(--bads);color:#a12425}
+.strip{width:100%;border-radius:8px;display:block}
+.striplab{font-size:13.5px;margin:12px 0 5px;font-weight:600}
+footer{color:var(--ink2);font-size:14px;border-top:1px solid var(--line);margin-top:64px;padding-top:18px}
+</style>
+</head>
+<body>
+
+<section class="hero" aria-label="Board rollouts of our final entry">
+  <div class="grid">
+    <video autoplay muted loop playsinline poster="media/poster.jpg" src="media/hero_molmo_stage_2_1.mp4"></video>
+    <video autoplay muted loop playsinline src="media/hero_robolab_stage_2_2.mp4"></video>
+    <video autoplay muted loop playsinline src="media/hero_molmo_stage_2_0.mp4"></video>
+    <video autoplay muted loop playsinline src="media/hero_robolab_lab_v5_1.mp4"></video>
+  </div>
+  <div class="shade"></div>
+  <span class="tag" style="left:14px;top:14px"><i style="background:var(--mb)"></i>MolmoBot · MolmoSpaces house</span>
+  <span class="tag" style="right:14px;top:14px"><i style="background:var(--pi)"></i>pi0.5 · RoboLab</span>
+  <div class="txt">
+    <div class="kick">Nebius × Positronic Physical AI Competition 2026 · real-robot finalist</div>
+    <h1>Two Models, One Server</h1>
+    <p>One amateur student, one borrowed RTX 4090, two open robot policies behind a router, and what the real-robot finale taught us about simulation scores.</p>
+  </div>
+</section>
+
+<div class="wrap">
+<nav class="toc" id="toc">
+  <a href="#glance">In 60 seconds</a><a href="#season">The season</a><a href="#rollouts">Rollouts</a><a href="#method">Method</a><a href="#molmobot">· MolmoBot path</a><a href="#pi05">· pi0.5 path</a><a href="#failures">Where it fails</a><a href="#noise">Board noise</a><a href="#finale">The finale</a><a href="#negative">What did not work</a><a href="#rules">10 rules</a><a href="#mistakes">Mistakes</a><a href="#provenance">Provenance</a><a href="#reproduce">Reproduce</a>
+</nav>
+<main>
+<header class="meta">
+  <h1>Two Models, One Server: Team IComeForFood at the Nebius × Positronic Physical AI Competition</h1>
+  <p class="authors">Team IComeForFood · one-person student team</p>
+  <div class="venue">Simulation board <code>competition.sim_stage_2_v5</code> · final entry <code>2efa325841920442</code> · real-robot finale, 14–18 December 2026</div>
+  <div class="btns">
+    <a href="https://github.com/namgau/phail-open"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code · Apache-2.0</a>
+    <a class="alt" href="https://competition.phail.ai/#leaderboard"><svg viewBox="0 0 16 16"><path d="M1 14h14v1H1zM2 8h3v5H2zm4.5-4h3v9h-3zM11 6h3v7h-3z"/></svg>Leaderboard</a>
+    <a class="alt" href="#reproduce"><svg viewBox="0 0 16 16"><path d="M8 1 1 4.5v7L8 15l7-3.5v-7zm0 1.2 5.6 2.8L8 7.8 2.4 5zM2 5.9l5.5 2.8v5.1L2 11zm6.5 7.9V8.7L14 5.9V11z"/></svg>Reproduce</a>
+  </div>
+  <div class="tiles">
+    <div class="tile" style="--c:var(--ink3)"><div class="n">0.583</div><div class="k">board Total of the final entry · 12th of 146</div></div>
+    <div class="tile" style="--c:var(--rt)"><div class="n">0.505</div><div class="k">organisers' final simulation run on unpublished tasks</div></div>
+    <div class="tile" style="--c:var(--ok)"><div class="n">31/53</div><div class="k">real Franka episodes solved in the finale · 58.5%</div></div>
+    <div class="tile" style="--c:var(--mb)"><div class="n">1×4090</div><div class="k">a shared lab GPU, plus free-tier cloud credit</div></div>
+  </div>
+</header>
+
+<section id="glance">
+<h2><span class="num">In 60 seconds</span>What we did and what we learned</h2>
+<div class="sixty">
+  <div class="c" style="--c:var(--mb)"><b>Two specialists beat one generalist</b><span>MolmoBot solved 70 of 82 house picks where pi0.5 solved 20. pi0.5 solved 29 of 55 lab-scene tasks where MolmoBot solved 8. So one container serves both, and the router picks the model.</span></div>
+  <div class="c" style="--c:var(--pi)"><b>Only the first fine-tune counted</b><span>The router and the first fine-tune of each model gave gains we could measure. Three self-play rounds, more data of the same kind, averaging and speed tricks all stayed inside the noise.</span></div>
+  <div class="c" style="--c:var(--warn)"><b>The board is a noisy ruler</b><span>Our final image scored 0.550, 0.552 and 0.583 in three identical runs. Rank 10 and rank 16 were 0.06 apart.</span></div>
+  <div class="c" style="--c:var(--rt)"><b>The board did not predict the robot</b><span>Across the 14 finalists, board Total against real-robot success: ρ = −0.16. The best robot rate came from the board's 22nd team.</span></div>
+  <div class="c wide" style="--c:var(--bad)"><b>The one thing we would do first next time</b><span>A scripted expert that reads the simulator state. It is the only data source that teaches a skill the model does not already have. Ours came in the last three days of the season.</span></div>
+</div>
+<p style="font-size:14px;color:var(--ink2)">Each claim on this page carries a label for how strongly we measured it: <span class="ev m">measured</span> paired or repeated comparison, <span class="ev o">single run</span> one run each and within noise, <span class="ev n">not tested</span> design choice without a test.</p>
+</section>
+
+<section id="season">
+<h2><span class="num">01 · The season</span>Every board submission, in one picture</h2>
+<p>Stage 2 scored each image on four task sets in two simulators. Below are all 23 of our scored stage-2 submissions on the final task set (from 26 November). The season sits in this one chart: a fast climb, one silent break, then a long plateau inside the noise.</p>
+<figure>
+  <div class="legend"><span><i style="background:var(--ink3)"></i>one submission</span><span><i style="background:var(--bad)"></i>router broken by an empty field</span><span><i style="background:var(--pi)"></i>final entry</span><span><i class="sq" style="background:#fbefd0"></i>±0.03 around the plateau (our measured noise)</span></div>
+  <div class="chart" id="c-season"></div>
+  <figcaption><b>Figure 1.</b> Board Total of each submission, the mean of the MolmoSpaces and RoboLab halves. Hover a dot for its two halves. The drop on 3 December was not a worse policy: the grader's rig descriptor arrived empty, and our router sent every episode to pi0.5, so MolmoBot never ran. MolmoSpaces fell from 0.59 to 0.29 while RoboLab stayed level.</figcaption>
+  <button class="tbl" data-for="t-season">Show as table</button><table id="t-season" hidden></table>
+</figure>
+</section>
+
+<section id="rollouts">
+<h2><span class="num">02 · Rollouts</span>What the policy does on the board</h2>
+<p>Every clip comes from the organisers' own run of our final image, exterior camera, played at 3× speed. We picked successes and failures from each of the four task sets.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Task set"></div>
+<div class="gallery">
+  <div><video id="vid" muted playsinline controls preload="metadata" poster="media/poster.jpg"></video><div id="vcap" style="font-size:14px;color:var(--ink2);margin-top:6px"></div></div>
+  <div class="clips" id="clips"></div>
+</div>
+</section>
+
+<section id="method">
+<h2><span class="num">03 · Method</span>One server, two resident models</h2>
+<figure class="bare">
+<svg viewBox="0 0 720 300" role="img" aria-label="System diagram: episodes enter a router that sends house tasks to MolmoBot and all other tasks to pi0.5; both models share one 24 GB GPU slice" style="width:100%;height:auto;font-family:inherit">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a877f"/></marker></defs>
+  <rect x="2" y="88" width="150" height="124" rx="14" fill="#fff" stroke="#e3dfd4"/>
+  <text x="20" y="116" font-size="15" font-weight="700" fill="#1d1d1f">Episode</text>
+  <text x="20" y="140" font-size="12.5" fill="#5f5d58">3 cameras</text><text x="20" y="158" font-size="12.5" fill="#5f5d58">7 joints + gripper</text><text x="20" y="176" font-size="12.5" fill="#5f5d58">task text</text><text x="20" y="196" font-size="11.5" fill="#8a877f">up to 12 at once</text>
+  <path d="M154 150H214" stroke="#8a877f" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="218" y="78" width="190" height="144" rx="14" fill="#d7f3ec" stroke="#00a383"/>
+  <text x="236" y="106" font-size="15" font-weight="700" fill="#00684f">Router</text>
+  <text x="236" y="130" font-size="12.5" fill="#1d1d1f">first call of an episode:</text><text x="236" y="150" font-size="12.5" fill="#1d1d1f">• task wording</text><text x="236" y="168" font-size="12.5" fill="#1d1d1f">• arm start pose</text><text x="236" y="194" font-size="11.5" fill="#5f5d58">choice fixed for the episode</text>
+  <path d="M410 130C450 130 450 70 488 70" fill="none" stroke="#f47230" stroke-width="2.5" marker-end="url(#ar)"/>
+  <path d="M410 170C450 170 450 230 488 230" fill="none" stroke="#257de0" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="420" y="92" font-size="11.5" fill="#b5501d">houses</text><text x="416" y="246" font-size="11.5" fill="#1b5fae">the rest</text>
+  <rect x="492" y="14" width="226" height="112" rx="14" fill="#fde8dc" stroke="#f47230"/>
+  <text x="510" y="42" font-size="15" font-weight="700" fill="#b5501d">MolmoBot-DROID</text>
+  <text x="510" y="64" font-size="12.5" fill="#1d1d1f">fine-tuned action expert</text><text x="510" y="82" font-size="12.5" fill="#1d1d1f">chunks played 1.2× faster</text><text x="510" y="100" font-size="12.5" fill="#1d1d1f">door push · pick-first rule</text><text x="510" y="117" font-size="11.5" fill="#5f5d58">MolmoSpaces houses</text>
+  <rect x="492" y="174" width="226" height="112" rx="14" fill="#dce9fb" stroke="#257de0"/>
+  <text x="510" y="202" font-size="15" font-weight="700" fill="#1b5fae">pi0.5-DROID</text>
+  <text x="510" y="224" font-size="12.5" fill="#1d1d1f">LoRA + full action expert</text><text x="510" y="242" font-size="12.5" fill="#1d1d1f">rounds v3 → r3</text><text x="510" y="260" font-size="12.5" fill="#1d1d1f">regrasp prompt</text><text x="510" y="277" font-size="11.5" fill="#5f5d58">MolmoSpaces lab · RoboLab · robot</text>
+  <rect x="218" y="248" width="190" height="40" rx="10" fill="#f1eee6"/><text x="313" y="273" font-size="12.5" text-anchor="middle" fill="#5f5d58">one 24 GB GPU slice · ~20 GB used</text>
+</svg>
+<figcaption><b>Figure 2.</b> The serving system. One positronic server process answers every concurrent episode. Both models stay loaded, and each has its own lock, so a MolmoBot call never waits behind a pi0.5 call. Code: <a href="https://github.com/namgau/phail-open/blob/main/serving/dual_policy.py">serving/dual_policy.py</a>.</figcaption>
+</figure>
+
+<h3>Why two models <span class="ev m">measured</span></h3>
+<aside class="side"><b>Why not one model?</b>MolmoBot was trained on MolmoSpaces houses and did poorly on the table-top scenes; pi0.5 was the reverse. Fine-tuning one model to cover both would have cost compute we did not have.</aside>
+<figure>
+  <div class="legend"><span><i class="sq" style="background:var(--mb)"></i>MolmoBot-DROID</span><span><i class="sq" style="background:var(--pi)"></i>pi0.5-DROID</span></div>
+  <div class="chart" id="c-two"></div>
+  <figcaption><b>Figure 3.</b> The released models, same episodes, our own simulator runs. Each model wins its home ground by a wide margin, far outside the noise.</figcaption>
+</figure>
+<div class="callout" style="--c2:var(--bads)"><b>Lesson: log what the model receives</b>We first routed on the rig descriptor that the grader sends. In early December it arrived empty, and every episode went silently to pi0.5 (Figure 1). A log line with the first observation of each session is what finally showed it, four days later. Never let a missing field pick a model silently.</div>
+
+<h3 id="molmobot">The MolmoBot path</h3>
+<aside class="side"><b>Why only the action expert?</b>Training the whole model did not fit on a 24 GB card. Freezing the vision-language part and training the action expert fits, and leaves the language skills alone.</aside>
+<figure>
+  <div class="chart" id="c-mb"></div>
+  <figcaption><b>Figure 4.</b> MolmoBot changes, before → after. Fine-tune: 1,500 steps, batch 64, lr 1e-4, 60% MolmoSpaces scripted-planner demos in houses outside the benchmark, 40% MolmoBot-Data. Door push: when the hand stays still on "close the …", send a short straight push. Faster playback: most house failures were timeouts. A fourth rule, "pick first" (prompt only "pick up the X" after 2.5 s with an open gripper), is <span class="ev n">not tested</span> on its own.</figcaption>
+</figure>
+
+<h3 id="pi05">The pi0.5 path</h3>
+<p>LoRA on the language model, full training of the action expert, frozen image encoder, 224×224 images, joint deltas. v3 trained on 14,900 MolmoBot-Data episodes plus 300 real DROID episodes. Our test set is 27 generated RoboLab-style tasks, never trained on, two episodes each.</p>
+<figure>
+  <div class="chart" id="c-rounds"></div>
+  <figcaption><b>Figure 5.</b> pi0.5 rounds on our 54-episode test set, with 95% intervals. Every round after v3 overlaps it, the submitted r3 included. On the board, v3 against the released pi0.5 moved RoboLab <code>stage_2</code> from 14 to 19 of 50 and RoboLab lab scenes from 28 to 33 of 55 <span class="ev o">single run</span>.</figcaption>
+  <button class="tbl" data-for="t-rounds">Show as table</button><table id="t-rounds" hidden></table>
+</figure>
+<p>r3 trained for 1,000 steps on 70% v4 data and 30% of 247 new episodes: 137 self-play successes and 110 successful pieces cut out of failed multi-object episodes (<a href="https://github.com/namgau/phail-open/blob/main/data/partial_seg.py">data/partial_seg.py</a>). 55 of the 247 came from a scripted RoboLab teacher that reads object poses (<a href="https://github.com/namgau/phail-open/blob/main/data/expert_core.py">data/expert_core.py</a>). The task generator drops any task whose wording or exact set of target objects matches a benchmark task (<a href="https://github.com/namgau/phail-open/blob/main/data/rl_gen5.py">data/rl_gen5.py</a>).</p>
+</section>
+
+<section id="failures">
+<h2><span class="num">04 · Where it fails</span>Success by skill, in the organisers' run</h2>
+<figure>
+  <div class="chart" id="c-heat"></div>
+  <figcaption><b>Figure 6.</b> Success of the final entry in its scored board run, by task set and skill (grouped by the wording of each task). Darker means more successes; the small number is the episode count. Opening things and the "other" skills (flip, remove, unstack, sort) almost never succeed. Plain picking in houses almost always does.</figcaption>
+</figure>
+<div class="two">
+<figure style="margin:0">
+  <div class="chart" id="c-waffle"></div>
+  <figcaption><b>Figure 7.</b> 62 failed picks of the released pi0.5, sorted by script <span class="ev m">measured</span>. In 43 the gripper closed on nothing. A failed grasp is a precision problem, which is why no chunk-timing trick helped.</figcaption>
+</figure>
+<figure style="margin:0">
+  <div class="striplab" style="color:var(--ok)">Success · "pick up the fork and place it on the bowl"</div>
+  <img class="strip" src="media/strip_molmo_stage_2_0.jpg" alt="Six frames of a successful pick-and-place of a fork">
+  <div class="striplab" style="color:var(--bad)">Failure · "pick up the goggles and place it on the bowl"</div>
+  <img class="strip" src="media/strip_molmo_stage_2_3.jpg" alt="Six frames of a failed attempt to pick up goggles">
+  <figcaption>Six evenly spaced frames from two board episodes. In the failure the arm reaches the right object, but the thin goggles do not come up with the gripper.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="noise">
+<h2><span class="num">05 · Board noise</span>How much does one run tell you?</h2>
+<aside class="side"><b>A rule of thumb</b>With n episodes and success near 50%, one standard error is about 0.5/√n. For 50 episodes that is 0.07. Two runs differing by less than two standard errors tell you nothing.</aside>
+<p>We sent some images more than once without changing a byte. With 50–55 episodes per task group, a binomial standard error is about 0.07 per group and about 0.035 on Total.</p>
+<figure>
+  <div class="chart" id="c-noise"></div>
+  <figcaption><b>Figure 8.</b> Board Total of our last images, one dot per run. The same image moves by about ±0.03, and one task group once moved by 0.16 between identical runs. No image here is measurably better than another. The 0.595 of mb21, which we nearly resubmitted as our final entry, was a lucky draw from an image whose router later broke.</figcaption>
+  <button class="tbl" data-for="t-noise">Show as table</button><table id="t-noise" hidden></table>
+</figure>
+</section>
+
+<section id="finale">
+<h2><span class="num">06 · The finale</span>Board score against the real robot</h2>
+<p>After the close, the organisers ran the final entries of the top teams again with more episodes on unpublished simulation tasks, then sent 14 teams to a real Franka arm. Early robot rounds ran 12–76 episodes per team, the last round about 180. Source: <a href="https://competition.phail.ai/">competition.phail.ai</a>, read on 18 December 2026, 22:26 UTC.</p>
+<figure>
+  <div class="legend"><span><i style="background:var(--pi)"></i>IComeForFood</span><span><i style="background:var(--rt)"></i>last robot round</span><span><i style="background:var(--ink3)"></i>left in an earlier round</span><span>bars: 95% interval of the robot rate</span></div>
+  <div class="two"><div class="chart" id="c-fin-board"></div><div class="chart" id="c-fin-sim"></div></div>
+  <figcaption><b>Figure 9.</b> Left: board Total at the close (Spearman ρ = −0.16). Right: the organisers' final simulation run (ρ = −0.38; −0.54 without the team that scored 0 of 12). Among finalists, higher simulation scores did not come with higher robot success.</figcaption>
+  <button class="tbl" data-for="t-fin">Show as table</button><table id="t-fin" hidden></table>
+</figure>
+<div class="callout"><b>How far we trust this</b>With 14 teams the correlations are weak evidence (permutation p ≈ 0.18 for the final simulation run, ≈ 0.59 for the board). Early-round teams also ran fewer, possibly different robot tasks, so their rates are not fully comparable with the last round. What the data does rule out is a strong positive link: among finalists, extra board points did not buy robot success. Our own robot rate, 58.5%, sat at the median of the finalists, from 12th place on the board.</div>
+<p>For us, it means that the weeks we spent chasing 0.01–0.02 of board Total were the least useful part of our season.</p>
+</section>
+
+<section id="negative">
+<h2><span class="num">07 · Negative results</span>What did not work</h2>
+<table>
+<tr><th>Tried</th><th>Result</th><th>Evidence</th></tr>
+<tr><td>Serving tricks on stock pi0.5: shorter chunks, asking early, lower-case prompts, the other camera</td><td>all below stock: 28/102 stock, 23/102 with 8-step chunks, 21/102 asking early</td><td><span class="ev m">measured</span></td></tr>
+<tr><td>Training-free real-time chunking around stock pi0.5</td><td>39/105 RoboLab tasks on the board, the same as without</td><td><span class="ev o">single run</span></td></tr>
+<tr><td>pi0.5 played 1.2× and 1.35× faster</td><td>23/54 and 19–21/54, against 23–24/54</td><td><span class="ev m">measured</span></td></tr>
+<tr><td>More demonstrations of the same kind (v4)</td><td>no gain alone; 24/54 averaged with v3, against 23/54</td><td><span class="ev m">measured</span></td></tr>
+<tr><td>Three rounds of self-play (r1, r1b, r2, r3)</td><td>14 to 23 of 54, never above v3</td><td><span class="ev m">measured</span></td></tr>
+<tr><td>Averaging three or four checkpoints</td><td>20/54 and 23/54</td><td><span class="ev m">measured</span></td></tr>
+<tr><td>Keeping MolmoBot's gripper closed once it holds something</td><td>broke pick-and-place: it never let go</td><td><span class="ev m">measured</span></td></tr>
+<tr><td>Second and third MolmoBot fine-tunes (more demos, self-play)</td><td>0.591 and 0.609 on the 320-episode benchmark, against 0.609</td><td><span class="ev o">single run</span></td></tr>
+</table>
+<h3>Why self-play stalled</h3>
+<div class="sixty">
+  <div class="c" style="--c:var(--pi)"><b>It only teaches what already works</b><span>Successful self-play comes from tasks the model can already do. About 20 of 50 RoboLab tasks failed in almost every submission: sorting, thin objects into mugs, left/right of, taking things out. Self-play produced almost no examples of those.</span></div>
+  <div class="c" style="--c:var(--bad)"><b>The failures are grasps</b><span>43 of 62 failed picks closed on nothing (Figure 7). More of the same demonstrations does not teach precision.</span></div>
+</div>
+</section>
+
+<section id="rules">
+<h2><span class="num">08 · What we know now</span>Ten rules for the next team</h2>
+<p class="lede">What we would tell ourselves on day one, ordered by how much it would have changed our result.</p>
+<div class="rules">
+  <div class="r" style="--c:var(--bad)"><b>Write the scripted expert in week one</b><span>A teacher that reads the simulator state is the only data that teaches a skill the model lacks. Aim it at the skills that score zero (Figure 6).</span></div>
+  <div class="r" style="--c:var(--mb)"><b>Match the model to the task family</b><span>Two specialists behind a router beat each other by 30+ points on their home ground (Figure 3).</span></div>
+  <div class="r" style="--c:var(--warn)"><b>Measure your ruler before you use it</b><span>Run one image 2–3 times. On this board, differences below 0.03 Total, or 0.07 per group, are unknown.</span></div>
+  <div class="r" style="--c:var(--rt)"><b>Do not tune on the board</b><span>Among finalists the board did not predict the robot (Figure 9). Build your own held-out test set and keep it held out.</span></div>
+  <div class="r" style="--c:var(--pi)"><b>Log the first observation of every session</b><span>Fields can change under you. Ours went empty and switched off half our system for four days.</span></div>
+  <div class="r" style="--c:var(--ink)"><b>Run the official image test before every submission</b><span>We lost two submissions on day one: a private registry and missing <code>sm_120</code> kernels.</span></div>
+  <div class="r" style="--c:var(--ok)"><b>Look at why it fails before you train</b><span>Sorting 62 failures by script showed grasp precision, not timing. That hour would have saved a week of chunking tricks.</span></div>
+  <div class="r" style="--c:var(--mb)"><b>Fine-tune the cheap part first</b><span>Training only MolmoBot's action expert gave 17 → 28 of 45 in held-out houses, on a 24 GB card.</span></div>
+  <div class="r" style="--c:var(--pi)"><b>Self-play needs a source of new skills</b><span>Keeping only successes amplifies what already works. Cutting successful pieces out of failed episodes helps a little; a teacher helps more.</span></div>
+  <div class="r" style="--c:var(--ink3)"><b>Change one thing per run; test the chain on two samples</b><span>Two overnight runs died on one bad data field. A two-sample end-to-end test takes ten minutes.</span></div>
+</div>
+</section>
+
+<section id="mistakes">
+<h2><span class="num">09 · Mistakes</span>What we paid for</h2>
+<table>
+<tr><th>What happened</th><th>Cost</th><th>Rule we now follow</th></tr>
+<tr><td>Grader could not pull a private registry; torch cu126 had no kernels for its Blackwell GPU</td><td>2 submissions</td><td>Official image test before every submission</td></tr>
+<tr><td>The rig descriptor turned empty; the router sent 100% of episodes to pi0.5</td><td>4 days</td><td>Log the first observation; explicit fallback for missing fields</td></tr>
+<tr><td>We believed a 0.595 was our real level</td><td>days of chasing it</td><td>Repeat runs before concluding anything</td></tr>
+<tr><td>Overnight training died on a missing field, then on an unknown source label</td><td>2 nights of GPU</td><td>End-to-end test on two real samples first</td></tr>
+<tr><td>Stopped a run on a 2.8% loss threshold without knowing the loss noise</td><td>one checkpoint</td><td>Measure a metric's noise before setting a threshold</td></tr>
+<tr><td>Jobs on the shared GPU died when others took memory or disk</td><td>several runs</td><td>Every job waits for free RAM, disk and GPU memory</td></tr>
+</table>
+</section>
+
+<section id="provenance">
+<h2><span class="num">10 · Provenance</span>Where the code comes from</h2>
+<p><b>This release is the same system as our submitted image, not the same bytes.</b> We are amateur students, and we learned a great deal from the other teams during the competition: from their public images, repositories and Discord posts. Two files of the submitted image, the router and a chunk-splicing module that our settings left switched off, were adapted from code in another competitor's public Docker image, and a few helper functions in our MolmoBot server resembled another team's public repository. Neither source had a licence, so we do not publish those files. For this release we wrote the serving code again around a different design. Thank you to every team that shared its work: much of what we know, we learned from you.</p>
+<table>
+<tr><th>Check of the rewritten code against the submitted one</th><th>Result</th></tr>
+<tr><td>Route of 1,406 task texts and names × 3 start poses × 3 descriptors</td><td>12,654 of 12,654 equal</td></tr>
+<tr><td>MolmoBot server, same noise, 24 calls, pick-first rule included (<code>tests/parity_molmobot.py</code>)</td><td>largest difference 0.0</td></tr>
+<tr><td>Whole server with stand-in models, 300 random episodes, both rules firing (<code>tests/parity_system.py</code>)</td><td>7,500 of 7,500 calls identical</td></tr>
+<tr><td>Both real models loaded in the new server on a 24 GB card</td><td>pi0.5 within 0.002 rad of the old server; MolmoBot answers (its noise is not seeded, so not compared)</td></tr>
+</table>
+</section>
+
+<section id="reproduce">
+<h2><span class="num">11 · Reproduce</span>Build the image</h2>
+<pre><code>git clone https://github.com/namgau/phail-open && cd phail-open
+docker build -f docker/Dockerfile -t phail-dual .     # about 45 GB pulled
+# then: docker/test_policy_image.sh --gpu from the positronic repository, and submit as usual</code></pre>
+<p>The Dockerfile starts from the organisers' <code>positro/pi05-droid</code> image and copies the two fine-tuned checkpoints, the converted MolmoBot weights and the frozen MolmoBot environment from our public submission image, both pinned by digest. It builds without any training. The server needs about 20 GB of GPU memory and up to 15 minutes to load from a cold disk.</p>
+<p id="build-status"><b>Build status:</b> a clean build of this Dockerfile on a home PC was in progress when we published this page. We will replace this line with its result.</p>
+<table>
+<tr><th>Folder</th><th>Content</th></tr>
+<tr><td><code>serving/</code></td><td>what runs in the container: router, MolmoBot server, the hand rules</td></tr>
+<tr><td><code>training/</code></td><td>pi0.5 LoRA, checkpoint averaging, MolmoBot action-expert fine-tune</td></tr>
+<tr><td><code>data/</code></td><td>RoboLab task generator, scripted teacher, LeRobot conversion, partial demonstrations</td></tr>
+<tr><td><code>tests/</code></td><td>comparison with the submitted image</td></tr>
+</table>
+<p>The scripts in <code>training/</code> and <code>data/</code> are the ones we ran, with paths and names cleaned up. Apart from their self-checks, we did not run them again after the cleaning.</p>
+<h3>Compute</h3>
+<table>
+<tr><th>What</th><th>Where</th></tr>
+<tr><td>Simulator evaluation, data generation, MolmoBot fine-tune, most pi0.5 rounds</td><td>one RTX 4090 in a shared university lab, when nobody else needed it</td></tr>
+<tr><td>Longer pi0.5 LoRA runs, a few image checks</td><td>Modal's free monthly credit and a few prepaid Vast.ai hours</td></tr>
+<tr><td>Board evaluation</td><td>the organisers: a 24 GB slice of an RTX PRO 6000, both models sharing it</td></tr>
+</table>
+<h3>Limits</h3>
+<ul>
+  <li>We chose images and settings using public simulator tasks and the board itself, so part of our board score may come from familiarity with those tasks.</li>
+  <li>Our own comparisons (45 to 105 episodes) cannot separate differences below roughly 15 points.</li>
+  <li>The hand rules read only the robot state and the task text, never task names, scene ids or episode ids.</li>
+</ul>
+</section>
+
+<footer>
+Team IComeForFood. Code under the <a href="https://github.com/namgau/phail-open/blob/main/LICENSE">Apache License 2.0</a>; third-party terms in <a href="https://github.com/namgau/phail-open/blob/main/NOTICE">NOTICE</a>. MolmoBot, MolmoSpaces, pi0.5/openpi, RoboLab and positronic belong to their authors and keep their own licences. Thanks to Nebius and Positronic Robotics for the competition and the evaluation credits, to the Allen Institute for AI and Physical Intelligence for open models, and to every team that published its work. We did much of this work with the help of Claude Code.
+</footer>
+</main>
+<div></div>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const C={mb:"#f47230",pi:"#257de0",rt:"#00a383",ok:"#008a17",bad:"#d93b3c",ink:"#1d1d1f",ink2:"#5f5d58",ink3:"#8a877f",line:"#e3dfd4",warn:"#fbefd0"};
+const HIST=[["mb7b","2026-11-26T06:07",0.3619,0.5309,0.4464],["mb7c","2026-11-27T02:36",0.381,0.5285,0.4547],["mb10","2026-11-28T00:05",0.4571,0.4345,0.4458],["mb12w","2026-11-29T07:41",0.4286,0.4591,0.4438],["mb14","2026-11-30T16:09",0.5429,0.4281,0.4855],["mb15","2026-11-30T17:11",0.6,0.4543,0.5272],["mb17","2026-12-01T08:11",0.5619,0.4769,0.5194],["mb20","2026-12-02T10:33",0.581,0.4857,0.5333],["mb21","2026-12-02T14:47",0.5905,0.5995,0.595],["mb22","2026-12-03T04:08",0.2857,0.5087,0.3972],["mb23","2026-12-04T02:45",0.4,0.5714,0.4857],["mb24","2026-12-07T11:38",0.581,0.5222,0.5516],["mb24b","2026-12-07T12:48",0.5524,0.565,0.5587],["mb25","2026-12-07T13:24",0.6,0.519,0.5595],["mb29t","2026-12-08T01:48",0.581,0.5317,0.5563],["mb29p","2026-12-08T09:27",0.581,0.4987,0.5398],["mb31b","2026-12-11T09:10",0.6381,0.4849,0.5615],["mb31b (rerun)","2026-12-11T10:27",0.5524,0.5166,0.5345],["mb32f","2026-12-12T15:58",0.5619,0.542,0.552],["mb29t (rerun)","2026-12-12T17:35",0.6095,0.4992,0.5543],["mb29t (rerun 2)","2026-12-13T03:05",0.619,0.4682,0.5436],["mb32f (rerun)","2026-12-13T03:05",0.5619,0.5385,0.5502],["mb32f (final)","2026-12-13T11:44",0.5905,0.5757,0.5831]];
+const BROKEN=["mb22","mb23"];
+const CLIPS=[{"f":"molmo_stage_2_0.mp4","part":"molmo.stage_2","task":"pick up the fork and place it on the bowl.","out":"Success","dur":14},{"f":"molmo_stage_2_1.mp4","part":"molmo.stage_2","task":"Pick up the blue birthday card with fox and rabbit and place it in or on the green ashtray","out":"Success","dur":36},{"f":"molmo_stage_2_15.mp4","part":"molmo.stage_2","task":"close the drawer.","out":"Success","dur":3},{"f":"molmo_stage_2_3.mp4","part":"molmo.stage_2","task":"pick up the goggles and place it on the bowl.","out":"Fail","dur":40},{"f":"molmo_lab_v5_4.mp4","part":"molmo.lab_v5","task":"Close the top drawer","out":"Success","dur":240},{"f":"molmo_lab_v5_7.mp4","part":"molmo.lab_v5","task":"Pick up the marker and put it on the right side of the table","out":"Success","dur":137},{"f":"molmo_lab_v5_0.mp4","part":"molmo.lab_v5","task":"Flip over the plate","out":"Fail","dur":240},{"f":"robolab_stage_2_1.mp4","part":"robolab.stage_2","task":"Put any white plastic bottle in the square pail","out":"Success","dur":41},{"f":"robolab_stage_2_2.mp4","part":"robolab.stage_2","task":"put the bowl in the grey bin","out":"Success","dur":25},{"f":"robolab_stage_2_0.mp4","part":"robolab.stage_2","task":"Put the red dishware in the grey bin","out":"Fail","dur":60},{"f":"robolab_lab_v5_1.mp4","part":"robolab.lab_v5","task":"Put the screwdriver on the table","out":"Success","dur":96},{"f":"robolab_lab_v5_9.mp4","part":"robolab.lab_v5","task":"Put the fork inside the open drawer","out":"Ran out of time","dur":160}];
+const PARTS={"molmo.stage_2":["MolmoSpaces houses · MolmoBot · 33/50",C.mb],"molmo.lab_v5":["MolmoSpaces lab · pi0.5 · 29/55",C.pi],"robolab.stage_2":["RoboLab · pi0.5 · 21/50",C.pi],"robolab.lab_v5":["RoboLab lab · pi0.5 · 31/55",C.pi]};
+const FIN=[{"team":"JL_W","s":127,"n":183,"fs":0.551,"b":0.6448,"r":5,"last":1},{"team":"LSD","s":127,"n":184,"fs":0.527,"b":0.6301,"r":7,"last":1},{"team":"Mario Gemoll","s":125,"n":180,"fs":0.505,"b":0.5587,"r":14,"last":1},{"team":"RoboPerst","s":132,"n":180,"fs":0.492,"b":0.4851,"r":22,"last":1},{"team":"t","s":124,"n":180,"fs":0.489,"b":0.5444,"r":16,"last":1},{"team":"ratec","s":113,"n":181,"fs":0.564,"b":0.6206,"r":9,"last":1},{"team":"Sim XR","s":45,"n":76,"fs":0.5,"b":0.8679,"r":1},{"team":"IComeForFood","s":31,"n":53,"fs":0.505,"b":0.5831,"r":12},{"team":"Lev Kozlov","s":30,"n":52,"fs":0.644,"b":0.6702,"r":3},{"team":"Chans","s":29,"n":53,"fs":0.57,"b":0.6502,"r":4},{"team":"NovaFox","s":28,"n":53,"fs":0.501,"b":0.4805,"r":24},{"team":"Natural Intelligence","s":23,"n":53,"fs":0.569,"b":0.6418,"r":6},{"team":"syouya_tobita","s":14,"n":41,"fs":0.61,"b":0.5861,"r":11},{"team":"jlamperez","s":0,"n":12,"fs":0.504,"b":0.6067,"r":10}];
+const NOISE=[["mb21","pi0.5 v3, released MolmoBot",[0.595]],["mb25","start-pose routing, fine-tuned MolmoBot",[0.5595]],["mb29t","separate locks, MolmoBot 1.2×",[0.5563,0.5543,0.5436]],["mb29p","pi0.5 average of v3 and v4",[0.5398]],["mb31b","pi0.5 round r2",[0.5615,0.5345]],["mb32f","pi0.5 round r3 (final entry)",[0.552,0.5502,0.5831]]];
+const ROUNDS=[["v3","first fine-tune",23],["v3+v4 avg","weight average",24],["r1","+44 self-play",21],["r1b","more self-play",14],["r2","harder self-play",23],["r3 (submitted)","self-play + teacher",21]];
+const HEAT={"molmo.stage_2":{"pick and place":[13,21],"pick":[15,18],"close":[3,4],"open":[0,4],"place relative":[2,3]},"molmo.lab_v5":{"other":[4,11],"pick and place":[15,31],"close":[1,1],"place relative":[9,12]},"robolab.stage_2":{"pick and place":[16,36],"place relative":[0,2],"other":[4,10],"pick":[1,2]},"robolab.lab_v5":{"pick and place":[23,36],"place relative":[7,8],"close":[0,2],"other":[1,8],"open":[0,1]}};
+
+const NS="http://www.w3.org/2000/svg",tip=document.getElementById("tip");
+function el(t,a,p,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e}
+function svg(id,W,H,aria){return el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":aria},document.getElementById(id))}
+function wilson(s,n){if(!n)return[0,0];const z=1.96,p=s/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return[Math.max(0,c-h),Math.min(1,c+h)]}
+function hover(node,html){node.addEventListener("mousemove",e=>{tip.innerHTML=html;tip.style.display="block";tip.style.left=Math.min(e.pageX+14,scrollX+innerWidth-tip.offsetWidth-12)+"px";tip.style.top=(e.pageY+14)+"px"});node.addEventListener("mouseleave",()=>tip.style.display="none")}
+const pct=v=>Math.round(v*100)+"%";
+
+(()=>{const W=720,H=330,m={l:44,r:16,t:30,b:34},s=svg("c-season",W,H,"Board Total of every submission over time");
+const t0=Date.parse("2026-11-25T12:00Z"),t1=Date.parse("2026-12-14T00:00Z"),X=t=>m.l+(Date.parse(t+"Z")-t0)/(t1-t0)*(W-m.l-m.r),Y=v=>m.t+(0.62-v)/(0.62-0.37)*(H-m.t-m.b);
+el("rect",{x:X("2026-12-07T06:00"),width:X("2026-12-13T23:00")-X("2026-12-07T06:00"),y:Y(0.585),height:Y(0.525)-Y(0.585),fill:C.warn,rx:4},s);
+const g=el("g",{class:"gl"},s);for(const v of[.4,.45,.5,.55,.6]){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v)},g);el("text",{x:m.l-8,y:Y(v)+4,"text-anchor":"end"},s,v.toFixed(2))}
+for(const d of["2026-11-26","2026-11-30","2026-12-04","2026-12-08","2026-12-12"]){el("text",{x:X(d+"T00:00"),y:H-10,"text-anchor":"middle"},s,new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"}))}
+el("path",{d:HIST.map((h,i)=>(i?"L":"M")+X(h[1]).toFixed(1)+" "+Y(h[4]).toFixed(1)).join(""),fill:"none",stroke:C.line,"stroke-width":2},s);
+const ann=[["2026-11-26T06:07",0.4464,"two models + router","below"],["2026-12-02T14:47",0.595,"pi0.5 v3 fine-tune","above"],["2026-12-03T04:08",0.3972,"grader field empty: MolmoBot silently off","right"],["2026-12-07T11:38",0.5516,"route by start pose","above2"]];
+for(const[t,v,txt,pos]of ann){const x=X(t),y=Y(v);let tx=x,ty=y-16,anc="middle";if(pos=="below")ty=y+24;if(pos=="right"){tx=x+12;ty=y+4;anc="start"}if(pos=="above2"){ty=y-30;tx=x-6}el("text",{x:tx,y:ty,"text-anchor":anc,class:"lab"},s,txt)}
+el("text",{x:X("2026-12-10T12:00"),y:Y(0.525)+16,"text-anchor":"middle"},s,"plateau: no change beats the noise");
+for(const h of HIST){const br=BROKEN.includes(h[0]),fin=h[0]=="mb32f (final)",c=fin?C.pi:br?C.bad:C.ink3;el("circle",{cx:X(h[1]),cy:Y(h[4]),r:fin?7:5.5,fill:c,stroke:"#fff","stroke-width":2},s);const hit=el("circle",{cx:X(h[1]),cy:Y(h[4]),r:11,fill:"transparent"},s);hover(hit,`<b>${h[0]}</b> · ${h[1].slice(8,10)}/${h[1].slice(5,7)}<br>Total <b>${h[4].toFixed(3)}</b><br>MolmoSpaces ${h[2].toFixed(3)} · RoboLab ${h[3].toFixed(3)}`)}
+el("text",{x:m.l,y:14},s,"board Total");})();
+
+(()=>{const rows=[["82 MolmoSpaces house picks",70,20,82],["55 MolmoSpaces lab-scene tasks",8,29,55]];const W=720,H=150,m={l:210,r:60,t:6,b:24},s=svg("c-two",W,H,"MolmoBot vs pi0.5 on two task sets");const X=v=>m.l+v*(W-m.l-m.r);
+const g=el("g",{class:"gl"},s);for(const v of[0,.25,.5,.75,1]){el("line",{x1:X(v),x2:X(v),y1:m.t,y2:H-m.b},g);el("text",{x:X(v),y:H-6,"text-anchor":"middle"},s,pct(v))}
+rows.forEach(([lab,a,b,n],i)=>{const y=m.t+10+i*58;el("text",{x:m.l-12,y:y+20,"text-anchor":"end",class:"lab"},s,lab);[[a,C.mb,"MolmoBot"],[b,C.pi,"pi0.5"]].forEach(([k,c,nm],j)=>{const yy=y+j*20,w=X(k/n)-X(0);const r=el("rect",{x:X(0),y:yy,width:Math.max(w,2),height:16,rx:4,fill:c},s);el("text",{x:X(k/n)+6,y:yy+12.5,class:"lab"},s,`${k}/${n}`);hover(r,`<b>${nm}</b> · ${lab}<br>${k} of ${n} (${pct(k/n)})`)})})})();
+
+(()=>{const rows=[["Action-expert fine-tune","45 held-out house episodes",17/45,28/45,"17 → 28 of 45","measured"],["Door push on stuck closes","80 close episodes",25/80,37/80,"25 → 37 of 80","measured"],["1.2× faster playback","320-episode benchmark",0.609,0.631,"0.609 → 0.631","single run"]];
+const W=720,H=200,m={l:230,r:110,t:8,b:26},s=svg("c-mb",W,H,"MolmoBot changes before and after");const X=v=>m.l+(v-0.2)/(0.5)*(W-m.l-m.r);
+const g=el("g",{class:"gl"},s);for(const v of[.2,.3,.4,.5,.6,.7]){el("line",{x1:X(v),x2:X(v),y1:m.t,y2:H-m.b},g);el("text",{x:X(v),y:H-8,"text-anchor":"middle"},s,pct(v))}
+rows.forEach(([a,b,v0,v1,txt,ev],i)=>{const y=m.t+26+i*54;el("text",{x:m.l-14,y:y-2,"text-anchor":"end",class:"lab"},s,a);el("text",{x:m.l-14,y:y+13,"text-anchor":"end"},s,b);
+el("line",{x1:X(v0),x2:X(v1),y1:y,y2:y,stroke:C.mb,"stroke-width":3,opacity:.45},s);el("circle",{cx:X(v0),cy:y,r:6,fill:"#fff",stroke:C.mb,"stroke-width":2.5},s);el("circle",{cx:X(v1),cy:y,r:7,fill:C.mb,stroke:"#fff","stroke-width":2},s);
+el("text",{x:X(v1)+14,y:y+4,class:"big"},s,txt);el("text",{x:X(v1)+14,y:y+19,fill:ev=="measured"?"#0b6b1c":"#8a5d00","font-size":"11.5"},s,ev)})})();
+
+function dots(id,rows,dom,fmt,o){const rowH=36,W=720,m={l:210,r:20,t:6,b:36},H=m.t+m.b+rows.length*rowH,s=svg(id,W,H,o.aria),X=v=>m.l+(v-dom[0])/(dom[1]-dom[0])*(W-m.l-m.r);
+if(o.band)el("rect",{x:X(o.band[0]),width:X(o.band[1])-X(o.band[0]),y:m.t,height:H-m.t-m.b,fill:C.warn},s);
+const g=el("g",{class:"gl"},s);for(const t of o.ticks){el("line",{x1:X(t),x2:X(t),y1:m.t,y2:H-m.b},g);el("text",{x:X(t),y:H-m.b+16,"text-anchor":"middle"},s,fmt(t))}el("text",{x:(m.l+W-m.r)/2,y:H-4,"text-anchor":"middle"},s,o.xlab);
+rows.forEach((r,i)=>{const y=m.t+i*rowH+rowH/2;el("text",{x:m.l-12,y:y-2,"text-anchor":"end",class:"lab"},s,r.name);el("text",{x:m.l-12,y:y+12,"text-anchor":"end"},s,r.sub);
+if(r.ci)el("line",{x1:X(r.ci[0]),x2:X(r.ci[1]),y1:y,y2:y,stroke:r.c,"stroke-width":3,"stroke-linecap":"round",opacity:.35},s);
+r.vals.forEach(v=>{el("circle",{cx:X(v),cy:y,r:6.5,fill:r.c,stroke:"#fff","stroke-width":2},s);const h=el("circle",{cx:X(v),cy:y,r:12,fill:"transparent"},s);hover(h,`<b>${r.name}</b> · ${r.sub}<br>${r.tipv(v)}`)})})}
+dots("c-noise",NOISE.map(([n,s,v])=>({name:n,sub:s,vals:v,c:n=="mb32f"?C.pi:n=="mb21"?C.bad:C.ink3,tipv:x=>"Total "+x.toFixed(3)})),[0.52,0.61],v=>v.toFixed(2),{ticks:[0.52,0.54,0.56,0.58,0.60],xlab:"board Total, one dot per run of the same image (band: ±0.02 around the mean of all runs)",aria:"Board Total per run of each image",band:[0.5373,0.5773]});
+dots("c-rounds",ROUNDS.map(([n,s,k])=>({name:n,sub:s,vals:[k/54],ci:wilson(k,54),c:n.startsWith("r3")?C.pi:"#7fb0ea",tipv:()=>`${k} of 54 episodes`})),[0,0.8],v=>pct(v),{ticks:[0,.2,.4,.6,.8],xlab:"success on our 54-episode held-out test set (bar: 95% interval)",aria:"pi0.5 rounds on the test set"});
+
+(()=>{const cols=["pick","pick and place","place relative","open","close","other"],colLab=["pick","pick & place","place left/right","open","close","flip/remove/stack"],rows=Object.keys(HEAT);
+const W=720,cw=84,ch=50,m={l:212,t:36},H=m.t+rows.length*ch+6,s=svg("c-heat",W,H,"Success by task set and skill");
+const ramp=v=>{const a=[240,246,255],b=[23,87,172];return`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*v)).join(",")})`};
+cols.forEach((c,j)=>el("text",{x:m.l+j*cw+cw/2,y:m.t-12,"text-anchor":"middle","font-size":"11.5"},s,colLab[j]));
+rows.forEach((r,i)=>{const[lab,col]=PARTS[r];const nm=lab.split(" · ");el("circle",{cx:8,cy:m.t+i*ch+ch/2-4,r:5,fill:col},s);el("text",{x:20,y:m.t+i*ch+ch/2,class:"lab"},s,nm[0]);el("text",{x:20,y:m.t+i*ch+ch/2+15},s,nm[1]+" · "+nm[2]);
+cols.forEach((c,j)=>{const v=HEAT[r][c],x=m.l+j*cw,y=m.t+i*ch;if(!v){el("rect",{x:x+2,y:y+2,width:cw-4,height:ch-4,rx:6,fill:"none",stroke:C.line,"stroke-dasharray":"3 3"},s);return}
+const p=v[0]/v[1],rc=el("rect",{x:x+2,y:y+2,width:cw-4,height:ch-4,rx:6,fill:ramp(p)},s),dark=p>0.55;el("text",{x:x+cw/2,y:y+ch/2+1,"text-anchor":"middle","font-size":"14","font-weight":"650",fill:dark?"#fff":C.ink},s,pct(p));el("text",{x:x+cw/2,y:y+ch/2+16,"text-anchor":"middle","font-size":"10.5",fill:dark?"#e6efff":C.ink2},s,`${v[0]}/${v[1]}`);hover(rc,`<b>${nm[0]}</b> · ${colLab[j]}<br>${v[0]} of ${v[1]} episodes succeeded`)})})})();
+
+(()=>{const W=340,H=240,s=svg("c-waffle",W,H,"43 of 62 failed picks closed on nothing"),n=62,k=43,cols=10,sz=21,gap=4;
+for(let i=0;i<n;i++){const x=10+(i%cols)*(sz+gap),y=10+Math.floor(i/cols)*(sz+gap);el("rect",{x,y,width:sz,height:sz,rx:4,fill:i<k?C.bad:"#d9d5cb"},s)}
+el("text",{x:10,y:198,class:"big"},s,"43 closed on nothing");el("text",{x:10,y:216},s,"19 failed in other ways");})();
+
+function scatter(id,key,xlab,dom,step,labels){const W=360,H=300,m={l:42,r:12,t:14,b:42},s=svg(id,W,H,xlab+" against real-robot success");
+const X=v=>m.l+(v-dom[0])/(dom[1]-dom[0])*(W-m.l-m.r),Y=v=>H-m.b-v*(H-m.t-m.b);const g=el("g",{class:"gl"},s);
+for(const t of[0,.2,.4,.6,.8]){el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t)},g);el("text",{x:m.l-7,y:Y(t)+4,"text-anchor":"end"},s,pct(t))}
+for(let k=Math.ceil(dom[0]/step-1e-9);k*step<=dom[1]+1e-9;k++){const t=+(k*step).toFixed(2);el("text",{x:X(t),y:H-m.b+16,"text-anchor":"middle"},s,t.toFixed(step<0.1?2:1))}
+el("text",{x:(m.l+W-m.r)/2,y:H-6,"text-anchor":"middle"},s,xlab);el("text",{x:m.l,y:m.t-2},s,"robot success");
+for(const d of[...FIN].sort((a,b)=>(a.team=="IComeForFood")-(b.team=="IComeForFood"))){const us=d.team=="IComeForFood",x=X(d[key]),p=d.s/d.n,[lo,hi]=wilson(d.s,d.n),c=us?C.pi:d.last?C.rt:C.ink3;
+el("line",{x1:x,x2:x,y1:Y(lo),y2:Y(hi),stroke:c,"stroke-width":2.5,"stroke-linecap":"round",opacity:.45},s);el("circle",{cx:x,cy:Y(p),r:us?7:5.5,fill:c,stroke:"#fff","stroke-width":2},s);
+if(us||labels.includes(d.team))el("text",{x:x+9,y:Y(p)-8,class:"lab"},s,us?"us":d.team.replace("syouya_tobita","tobita"));
+const h=el("circle",{cx:x,cy:Y(p),r:12,fill:"transparent"},s);hover(h,`<b>${d.team}</b> ${d.last?"(last round)":""}<br>robot ${d.s}/${d.n} (${(100*p).toFixed(1)}%)<br>board ${d.b.toFixed(3)}, rank ${d.r} · final sim ${d.fs.toFixed(3)}`)}}
+scatter("c-fin-board","b","board Total at the close",[0.45,0.9],0.1,["RoboPerst","Sim XR","syouya_tobita"]);
+scatter("c-fin-sim","fs","final simulation Total",[0.45,0.67],0.05,["RoboPerst","syouya_tobita"]);
+
+function fill(id,head,rows){document.getElementById(id).innerHTML="<tr>"+head.map(h=>`<th>${h}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+r.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("")}
+fill("t-season",["Image","Sent (UTC)","MolmoSpaces","RoboLab","Total"],HIST.map(h=>[h[0],h[1].replace("T"," "),h[2].toFixed(3),h[3].toFixed(3),h[4].toFixed(3)]));
+fill("t-fin",["Team","Board rank","Board Total","Final sim","Robot"],FIN.map(d=>[d.team,d.r,d.b.toFixed(3),d.fs.toFixed(3),`${d.s}/${d.n} (${(100*d.s/d.n).toFixed(1)}%)`]));
+fill("t-noise",["Image","Change","Runs (Total)"],NOISE.map(([n,s,v])=>[n,s,v.map(x=>x.toFixed(3)).join(", ")]));
+fill("t-rounds",["Round","Data","Test set"],ROUNDS.map(([n,s,k])=>[n,s,k+"/54"]));
+document.querySelectorAll("button.tbl").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.for);t.hidden=!t.hidden;b.textContent=t.hidden?"Show as table":"Hide table"}));
+
+const vid=document.getElementById("vid"),tabs=document.getElementById("tabs"),clips=document.getElementById("clips"),vcap=document.getElementById("vcap");
+function play(c,btn,auto){clips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===btn));vid.src="media/"+c.f;vid.onloadedmetadata=()=>{vid.playbackRate=3};if(auto)vid.play().catch(()=>{});vcap.textContent=`"${c.task}" · ${c.out} · ${c.dur} s of simulated time, shown at 3×`}
+function part(p,auto){tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===p));clips.innerHTML="";CLIPS.filter(c=>c.part===p).forEach((c,i)=>{const b=document.createElement("button");b.innerHTML=`${c.task}<span class="badge ${c.out=="Success"?"ok":"no"}">${c.out=="Success"?"✓ success":"✗ "+c.out.toLowerCase()}</span>`;b.onclick=()=>play(c,b,true);clips.appendChild(b);if(i===0)play(c,b,auto)})}
+for(const p in PARTS){const b=document.createElement("button");b.dataset.p=p;b.innerHTML=`<i style="background:${PARTS[p][1]}"></i>${PARTS[p][0]}`;b.onclick=()=>part(p,true);tabs.appendChild(b)}
+part("molmo.stage_2",false);
+
+const links=[...document.querySelectorAll("#toc a")],secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+addEventListener("scroll",()=>{let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<140)k=i});links.forEach((a,i)=>a.classList.toggle("on",i===k))},{passive:true});
+</script>
+</body>
+</html>

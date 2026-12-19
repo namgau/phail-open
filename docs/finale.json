@@ -1,0 +1,156 @@
+[
+{
+"team": "JL_W",
+"robot_s": 127,
+"robot_n": 183,
+"robot": 0.6939890710382514,
+"final_sim": 0.551,
+"board": 0.6448,
+"board_ms": 0.6952,
+"board_rl": 0.5944,
+"board_rank": 5
+},
+{
+"team": "LSD",
+"robot_s": 127,
+"robot_n": 184,
+"robot": 0.6902173913043478,
+"final_sim": 0.527,
+"board": 0.6301,
+"board_ms": 0.6952,
+"board_rl": 0.565,
+"board_rank": 7
+},
+{
+"team": "Mario Gemoll",
+"robot_s": 125,
+"robot_n": 180,
+"robot": 0.6944444444444444,
+"final_sim": 0.505,
+"board": 0.5587,
+"board_ms": 0.5429,
+"board_rl": 0.5746,
+"board_rank": 14
+},
+{
+"team": "RoboPerst",
+"robot_s": 132,
+"robot_n": 180,
+"robot": 0.7333333333333333,
+"final_sim": 0.492,
+"board": 0.4851,
+"board_ms": 0.4667,
+"board_rl": 0.5035,
+"board_rank": 22
+},
+{
+"team": "t",
+"robot_s": 124,
+"robot_n": 180,
+"robot": 0.6888888888888889,
+"final_sim": 0.489,
+"board": 0.5444,
+"board_ms": 0.5048,
+"board_rl": 0.5841,
+"board_rank": 16
+},
+{
+"team": "ratec",
+"robot_s": 113,
+"robot_n": 181,
+"robot": 0.6243093922651933,
+"final_sim": 0.564,
+"board": 0.6206,
+"board_ms": 0.6571,
+"board_rl": 0.5841,
+"board_rank": 9
+},
+{
+"team": "Sim XR",
+"robot_s": 45,
+"robot_n": 76,
+"robot": 0.5921052631578947,
+"final_sim": 0.5,
+"board": 0.8679,
+"board_ms": 0.8381,
+"board_rl": 0.8976,
+"board_rank": 1
+},
+{
+"team": "IComeForFood",
+"robot_s": 31,
+"robot_n": 53,
+"robot": 0.5849056603773585,
+"final_sim": 0.505,
+"board": 0.5831,
+"board_ms": 0.5905,
+"board_rl": 0.5757,
+"board_rank": 12
+},
+{
+"team": "Lev Kozlov",
+"robot_s": 30,
+"robot_n": 52,
+"robot": 0.5769230769230769,
+"final_sim": 0.644,
+"board": 0.6702,
+"board_ms": 0.6571,
+"board_rl": 0.6833,
+"board_rank": 3
+},
+{
+"team": "Chans",
+"robot_s": 29,
+"robot_n": 53,
+"robot": 0.5471698113207547,
+"final_sim": 0.57,
+"board": 0.6502,
+"board_ms": 0.6571,
+"board_rl": 0.6432,
+"board_rank": 4
+},
+{
+"team": "NovaFox",
+"robot_s": 28,
+"robot_n": 53,
+"robot": 0.5283018867924528,
+"final_sim": 0.501,
+"board": 0.4805,
+"board_ms": 0.4762,
+"board_rl": 0.4849,
+"board_rank": 24
+},
+{
+"team": "Natural Intelligence",
+"robot_s": 23,
+"robot_n": 53,
+"robot": 0.4339622641509434,
+"final_sim": 0.569,
+"board": 0.6418,
+"board_ms": 0.6952,
+"board_rl": 0.5884,
+"board_rank": 6
+},
+{
+"team": "syouya_tobita",
+"robot_s": 14,
+"robot_n": 41,
+"robot": 0.34146341463414637,
+"final_sim": 0.61,
+"board": 0.5861,
+"board_ms": 0.6476,
+"board_rl": 0.5246,
+"board_rank": 11
+},
+{
+"team": "jlamperez",
+"robot_s": 0,
+"robot_n": 12,
+"robot": 0.0,
+"final_sim": 0.504,
+"board": 0.6067,
+"board_ms": 0.581,
+"board_rl": 0.6325,
+"board_rank": 10
+}
+]
