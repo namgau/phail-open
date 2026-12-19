@@ -1,5 +1,5 @@
 # Two-model policy server for the PhAIL simulation stage, built from the organisers' public base image.
-#   docker build -f docker/Dockerfile -t phail-dual .      (BuildKit; about 45 GB pulled, 48 GB unpacked)
+#   docker build -f docker/Dockerfile -t phail-dual .      (BuildKit; about 45 GB pulled, 44 GB unpacked)
 # The image of our final entry is used only as the store of the two fine-tuned checkpoints, the converted MolmoBot
 # weights and the frozen MolmoBot environment. README.md, "Where each part comes from", says how to make them yourself.
 

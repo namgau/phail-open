@@ -512,7 +512,7 @@ footer{border-top:1px solid var(--line);margin-top:0;padding-top:24px;line-heigh
 docker build -f docker/Dockerfile -t phail-dual .     # about 45 GB pulled
 # then: docker/test_policy_image.sh --gpu from the positronic repository, and submit as usual</code></pre>
 <p>The Dockerfile starts from the organisers' <code>positro/pi05-droid</code> image and copies the two fine-tuned checkpoints, the converted MolmoBot weights and the frozen MolmoBot environment from our public submission image, both pinned by digest. It builds without any training. The server needs about 20 GB of GPU memory and up to 15 minutes to load from a cold disk.</p>
-<p id="build-status"><b>Build check, 19 December 2026:</b> a clean build of this Dockerfile on a home PC finished without errors <span class="ev m">measured</span>. The image unpacks to 41 GB, under the grader's 55 GB limit, and contains both checkpoints. We have not run the official image test or a scored submission on the rebuilt image <span class="ev n">not tested</span>.</p>
+<p id="build-status"><b>Build check, 19 December 2026:</b> a clean build of this Dockerfile on a home PC finished without errors <span class="ev m">measured</span>. The image unpacks to 41 GiB (44 GB), under the grader's 55 GB limit, and contains both checkpoints. We have not run the official image test or a scored submission on the rebuilt image <span class="ev n">not tested</span>.</p>
 <table>
 <tr><th>Folder</th><th>Content</th></tr>
 <tr><td><code>serving/</code></td><td>what runs in the container: router, MolmoBot server, the hand rules</td></tr>

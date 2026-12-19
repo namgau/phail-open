@@ -59,7 +59,7 @@ We checked the new code against the submitted one. Both models also load and ans
 | Whole server with stand-in models, 300 random episodes, both rules firing (`tests/parity_system.py`) | 7,500 of 7,500 calls identical |
 
 The release has not been scored on the board, because the board closed before we wrote it. **Build check, 19 December
-2026:** a clean build of this Dockerfile on a home PC finished without errors. The image unpacks to 41 GB, under the
+2026:** a clean build of this Dockerfile on a home PC finished without errors. The image unpacks to 41 GiB (44 GB), under the
 grader's 55 GB limit, and contains both checkpoints. We have not run the official image test or a scored submission on
 the rebuilt image.
 
