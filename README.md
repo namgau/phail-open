@@ -2,6 +2,12 @@
 
 **Write-up with rollout videos and charts: https://namgau.github.io/phail-open/**
 
+[![Our final entry in the organisers' board run, 3x speed. Left: MolmoBot in MolmoSpaces houses. Right: pi0.5 in RoboLab.](docs/media/readme_hero.gif)](https://namgau.github.io/phail-open/#rollouts)
+
+*Our final entry in the organisers' own board run, at 3× speed. Left: MolmoBot in MolmoSpaces houses. Right: pi0.5 in
+RoboLab. More clips, with success and failure: [write-up, section 03](https://namgau.github.io/phail-open/#rollouts)
+or the files in [docs/media/](docs/media/).*
+
 Team IComeForFood. Final entry: submission `2efa325841920442`, MolmoSpaces 0.590, RoboLab 0.576, Total 0.583, 12th on
 the board at the close. **Finalist:** in the finale the same image scored 0.505 in the organisers' final simulation run
 on unpublished tasks and **31 of 53 (58.5%)** on the real Franka robot, then left in an earlier robot round.
@@ -69,6 +75,10 @@ The Dockerfile copies the last four from our public submission image, so it buil
 
 ## Method
 
+![The loop we ran: generate tasks, collect demonstrations, fine-tune, decide on a held-out test, confirm on the board](docs/media/readme_loop.png)
+
+![The serving system: a router sends house tasks to MolmoBot-DROID and everything else to pi0.5-DROID, both on one 24 GB GPU slice](docs/media/readme_system.png)
+
 ### Routing
 
 | Episode | Model | How it is recognised |
@@ -123,6 +133,12 @@ for six calls. In our first test the rule fired in 1 of 45 episodes. We loosened
 helps.
 
 ## Results
+
+![Board Total of every stage-2 submission over the season: a climb, a break when the router failed, then a plateau inside the noise](docs/media/readme_season.png)
+
+![Success of the final entry by task set and skill in the organisers' board run](docs/media/readme_skills.png)
+
+![Finale: board Total and final simulation score against real-robot success for the 14 finalists](docs/media/readme_finale.png)
 
 ### Noise
 

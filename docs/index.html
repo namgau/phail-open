@@ -181,6 +181,24 @@ svg.loop{width:100%;height:auto;display:block;font-family:var(--sans)}
 .phases em{font-style:normal;color:var(--acc);font-weight:700}
 @media (max-width:900px){.phases{grid-template-columns:1fr 1fr}}@media (max-width:640px){.spec,.phases{grid-template-columns:1fr}}
 
+/* v4.1 polish */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#7cad2e,#b1e74f);z-index:60;box-shadow:0 0 10px rgba(177,231,79,.6)}
+main>section{border-top:1px solid var(--line);margin-top:72px}
+main>section>h2{margin-top:30px}
+main>section#glance{border-top:0;margin-top:40px}
+.film .over{place-items:end start;background:linear-gradient(180deg,rgba(10,15,30,0) 45%,rgba(10,15,30,.88))}
+.film .over span{text-align:left;padding:0 28px 24px;font-family:var(--sans);font-weight:700;letter-spacing:-.02em;font-size:clamp(20px,2.4vw,30px)}
+.film .over span::before{content:"";display:block;width:44px;height:3px;background:var(--acc);margin-bottom:10px;border-radius:2px}
+.tile{transition:transform .2s,border-color .2s}.tile:hover{transform:translateY(-3px)}
+.tile .n{background:linear-gradient(180deg,#fff,#cbd5e1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sixty .c,.rules .r,.spec div,.phases div{transition:transform .2s,border-color .2s}
+.sixty .c:hover,.rules .r:hover,.spec div:hover,.phases div:hover{transform:translateY(-2px);border-color:rgba(177,231,79,.35)}
+tr:hover td{background:rgba(148,163,184,.05)}
+header.meta{position:relative}
+header.meta::before{content:"";position:absolute;left:-120px;top:-40px;width:520px;height:320px;background:radial-gradient(closest-side,rgba(177,231,79,.10),transparent);pointer-events:none;z-index:-1}
+footer{border-top:1px solid var(--line);margin-top:0;padding-top:24px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.tile:hover,.sixty .c:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -646,6 +664,10 @@ addEventListener("scroll",()=>{let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingC
 /* clip reel */
 (()=>{const reel=document.getElementById("reel");CLIPS.forEach(c=>{const d=document.createElement("button");d.className="card";const col=PARTS[c.part][1];d.innerHTML=`<video muted loop playsinline preload="metadata" src="media/${c.f}#t=1"></video><span class="cl"><i style="background:${col}"></i>${PARTS[c.part][0].split(" · ")[0]}</span><span class="ct">${c.task}</span><span class="badge ${c.out=="Success"?"ok":"no"}">${c.out=="Success"?"✓ success":"✗ "+c.out.toLowerCase()}</span>`;const v=d.querySelector("video");d.addEventListener("mouseenter",()=>{v.playbackRate=3;v.play().catch(()=>{})});d.addEventListener("mouseleave",()=>v.pause());d.addEventListener("click",()=>{part(c.part,false);const b=[...clips.querySelectorAll("button")][CLIPS.filter(x=>x.part===c.part).indexOf(c)];play(c,b,true);document.getElementById("vid").scrollIntoView({behavior:"smooth",block:"center"})});reel.appendChild(d)})})();
 document.getElementById("copybib").addEventListener("click",e=>{navigator.clipboard.writeText(document.getElementById("bibtex").textContent).then(()=>{e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy",1500)})});
+
+(()=>{const b=document.createElement("div");b.className="progress";document.body.appendChild(b);
+addEventListener("scroll",()=>{const h=document.documentElement;b.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight))+"%"},{passive:true});
+})();
 
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" onload="document.querySelectorAll('.eq').forEach(e=>katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:false}))"></script>
