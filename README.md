@@ -184,7 +184,7 @@ table is measurably better than another.** Our final 0.583 is the best of three 
 
 ## After the competition (21 December 2026)
 
-The organisers gave us credits for two checks, run after the write-up was submitted.
+The organisers gave us credits for two checks, run after the write-up was submitted. The version sent as our entry is the git tag `entry-2012`.
 
 **The rebuilt image scores like the submitted one.** Built from this repository, pushed as
 `docker.io/namgau/phail_open@sha256:ea6a3c0acc41ed1a1dc1bbe4e7949e4704e94747592898fa9d2b2edadb456535`, passed the official

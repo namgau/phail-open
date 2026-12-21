@@ -449,7 +449,7 @@ footer{border-top:1px solid var(--line);margin-top:0;padding-top:24px;line-heigh
 <p>For us, it means that the weeks we spent chasing 0.01–0.02 of board Total were the least useful part of our season.</p>
 
 <h3 id="why-gap">Why the board missed the robot</h3>
-<p>The organisers have not given a cause yet. Their results post says the five best robot rates were "too close for the robot to rank", and they plan to publish an analysis of the full dataset in January. Below are four reasons we find likely, strongest evidence first. This is our reading of public data, not a finding from the organisers.</p>
+<p><i>Added on 21 December 2026, after the write-up was submitted.</i> The organisers have not given a cause yet. Their results post says the five best robot rates were "too close for the robot to rank", and they plan to publish an analysis of the full dataset in January. Below are four reasons we find likely, strongest evidence first. This is our reading of public data, not a finding from the organisers.</p>
 <div class="rules">
   <div class="r" style="--c:var(--rt)"><b>Simulation rewards a fast arm; the robot stops one that hits things</b><span>Board episodes have 20–45 s, and the time the model takes to answer counts against them, so speed pays. On the real arm, a fast policy knocks objects and the operator stops it. In the organisers' robot check of 14 November, the ten board leaders solved 3% of episodes with 11% safety stops, against 42% and 2% for public models. The five teams with known numbers there kept the same order in the finale (table below). In our own re-run, 14 of 48 episodes ended because the arm moved another object (Section 13).</span></div>
   <div class="r" style="--c:var(--mb)"><b>House-scene specialists did worst</b><span>MolmoBot<a class="cite" href="#ref-molmobot">[1]</a>, the strongest model in the house scenes, was trained in simulation. The more a finalist's board MolmoSpaces score exceeded its RoboLab score, the lower its robot rate (Spearman ρ = −0.34 over 13 finalists, one-sided permutation p ≈ 0.13). The two clearest house-scene specialists finished last but one and last but two.</span></div>
@@ -565,7 +565,7 @@ docker build -f docker/Dockerfile -t phail-dual .     # about 45 GB pulled
 
 <section id="rerun">
 <h2><span class="num">13 · After the close</span>Two checks with the organisers' credits</h2>
-<p class="lede">After the competition the organisers gave us credits to test two things this page could not: does the image rebuilt from this repository score like the submitted one, and how stable is our real-robot result? Both runs were made on 21 December 2026, after the write-up was submitted.</p>
+<p class="lede">After the competition the organisers gave us credits to test two things this page could not: does the image rebuilt from this repository score like the submitted one, and how stable is our real-robot result? Both runs were made on 21 December 2026, after the write-up was submitted. The version sent as our entry is the git tag <code>entry-2012</code>.</p>
 <h3>The rebuilt image scores like the submitted one <span class="ev m">measured</span></h3>
 <p>We built <code>docker/Dockerfile</code> from this repository, pushed it as <code>docker.io/namgau/phail_open@sha256:ea6a3c0a…</code>, ran the official image test with a GPU (passed), and sent it to the same 210-episode board set.</p>
 <table>
