@@ -60,8 +60,8 @@ We checked the new code against the submitted one. Both models also load and ans
 
 The release has not been scored on the board, because the board closed before we wrote it. **Build check, 19 December
 2026:** a clean build of this Dockerfile on a home PC finished without errors. The image unpacks to 41 GiB (44 GB), under the
-grader's 55 GB limit, and contains both checkpoints. We have not run the official image test or a scored submission on
-the rebuilt image.
+grader's 55 GB limit, and contains both checkpoints. On 21 December the rebuilt image passed the official
+image test and scored Total 0.548 on the board set; see [After the competition](#after-the-competition-21-december-2026).
 
 ### Where each part comes from
 
@@ -181,6 +181,25 @@ table is measurably better than another.** Our final 0.583 is the best of three 
   three days and gave 55 episodes. We would now write it first.
 - **The failures are grasps.** In 62 failed picks of stock pi0.5 that we sorted by script, 43 closed the
   gripper and held nothing. No change to chunk timing can fix that.
+
+## After the competition (21 December 2026)
+
+The organisers gave us credits for two checks, run after the write-up was submitted.
+
+**The rebuilt image scores like the submitted one.** Built from this repository, pushed as
+`docker.io/namgau/phail_open@sha256:ea6a3c0acc41ed1a1dc1bbe4e7949e4704e94747592898fa9d2b2edadb456535`, passed the official
+image test, then ran on the 210-episode board set:
+
+| Image | MolmoSpaces | RoboLab | Total |
+|---|---|---|---|
+| Rebuilt from this repository | 0.600 | 0.496 | **0.548** |
+| Submitted image, three earlier runs | 0.562 / 0.562 / 0.590 | 0.542 / 0.538 / 0.576 | 0.552 / 0.550 / 0.583 |
+
+**Real robot: 23 of 48** on the 12 held-out finale tasks (4 each, random clutter, 120 s), against 30 of 48 on the same
+tasks in the finale. The 95% intervals (34%–62% and 48%–75%) overlap; pooled, 53 of 96 (about 55%).
+The operator stopped 14 episodes because the arm moved an unrelated object.
+
+![Real-robot re-run, successes, 3x speed](docs/media/readme_robot.gif)
 
 ## Limits
 
