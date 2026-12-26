@@ -195,9 +195,10 @@ image test, then ran on the 210-episode board set:
 | Rebuilt from this repository | 0.600 | 0.496 | **0.548** |
 | Submitted image, three earlier runs | 0.562 / 0.562 / 0.590 | 0.542 / 0.538 / 0.576 | 0.552 / 0.550 / 0.583 |
 
-**Real robot: 23 of 48** on the 12 held-out finale tasks (4 each, random clutter, 120 s), against 30 of 48 on the same
-tasks in the finale. The 95% intervals (34%–62% and 48%–75%) overlap; pooled, 53 of 96 (about 55%).
-The operator stopped 14 episodes because the arm moved an unrelated object.
+**Real robot: 23 of 47** on the 12 held-out finale tasks (4 each, random clutter, 120 s), against 30 of 48 on the same
+tasks in the finale. The organisers left one episode out for a wrong setup; their corrected report keeps
+23 successes. The 95% intervals (35%–63% and 48%–75%) overlap; pooled, 53 of 95 (about 56%).
+The operator stopped 13 of the 47 counted episodes because the arm moved an unrelated object.
 
 ![Real-robot re-run, successes, 3x speed](docs/media/readme_robot.gif)
 
